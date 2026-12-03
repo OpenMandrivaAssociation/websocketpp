@@ -1,7 +1,7 @@
 Name:		websocketpp
 Summary:	C++ WebSocket Protocol Library
 Version:	0.8.2
-Release:	4
+Release:	5
 Group:	 	Development/Other
 License:	BSD
 Url:    	https://www.zaphoyd.com/websocketpp
@@ -10,6 +10,8 @@ Source0:	https://github.com/zaphoyd/websocketpp/archive/%{version}/%{name}-%{ver
 Patch0:		websocketpp-0.8.2-cmake.patch
 # Boost.Asio 1.87+ removed io_service / io_service::work
 Patch1:		websocketpp-0.8.2-boost-asio-1.92.patch
+# Boost.Asio 1.87+ resolver, timers, post, and listen backlog
+Patch2:		websocketpp-0.8.2-asio-1.92-api.patch
 
 BuildRequires:	cmake
 BuildRequires:	ninja
@@ -51,9 +53,6 @@ Library.
 
 %prep
 %autosetup -p1
-# Boost.Asio 1.87+ renamed socket_base::max_connections
-sed -i 's/socket_base::max_connections/socket_base::max_listen_connections/g' \
-	websocketpp/transport/asio/endpoint.hpp
 
 %build
 %cmake \
